@@ -891,34 +891,36 @@ html[data-tbold="heavy"]{--tw:800}
 .topt-btn{padding:7px 4px;font-size:12px;text-align:center;border-radius:var(--r-ctrl)}
 
 /* ============================================================================
-   BLOCK SURFACE DESIGN — COLORFUL GRADIENTS, LIQUID GLASS & LIVING ANIMATIONS
+   BLOCK SURFACE DESIGN — REFINED LIQUID GLASS, FROST, AURORA EDGE, PRISM, LINEN & MATTE
    ============================================================================ */
 .surf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .surf-btn{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12px;text-align:left;border-radius:var(--r-ctrl)}
-.surf-i{width:22px;height:16px;border-radius:5px;flex:none;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
-.surf-liquid{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 42%,rgba(255,255,255,.7)),color-mix(in srgb,var(--a3) 34%,transparent),color-mix(in srgb,var(--a4) 40%,rgba(255,255,255,.45)))}
-.surf-aurora{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 45%,transparent),color-mix(in srgb,var(--a4) 55%,transparent))}
-.surf-prism{background:linear-gradient(120deg,rgba(255,255,255,.88) 0%,color-mix(in srgb,var(--a1) 28%,transparent) 42%,color-mix(in srgb,var(--a4) 38%,transparent) 46%,rgba(255,255,255,.55) 100%)}
+.surf-i{width:22px;height:16px;border-radius:5px;flex:none;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.surf-liquid{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,244,250,.55) 55%,rgba(255,255,255,.82))}
 .surf-matte{background:var(--card)}
+.surf-frost{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,247,249,.78))}
+.surf-aurora{background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 70%,var(--a4)) 0 3px,rgba(255,255,255,.92) 3px 100%)}
+.surf-prism{background:linear-gradient(125deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.45) 44%,color-mix(in srgb,var(--a4) 18%,rgba(255,255,255,.7)) 46%,rgba(255,255,255,.9) 100%)}
+.surf-linen{background:radial-gradient(circle,rgba(24,20,16,.14) 1px,transparent 1px) 0 0/6px 6px,linear-gradient(180deg,#fdfbf7,#f3eee5)}
 
-/* Living ambient keyframes for every block */
+/* Subtle living ambient keyframes */
 @keyframes blkDriftA{
-  0%{transform:translate3d(-4%,-3%,0) scale(1) rotate(0deg)}
-  50%{transform:translate3d(5%,4%,0) scale(1.06) rotate(4deg)}
-  100%{transform:translate3d(-2%,6%,0) scale(1.02) rotate(-3deg)}
-}
-@keyframes blkDriftB{
-  0%{transform:translate3d(4%,3%,0) scale(1.02)}
-  50%{transform:translate3d(-5%,-4%,0) scale(1.08)}
-  100%{transform:translate3d(2%,-5%,0) scale(1)}
+  0%{transform:translate3d(-6%,-4%,0) rotate(0deg)}
+  100%{transform:translate3d(6%,5%,0) rotate(4deg)}
 }
 @keyframes gradShimmer{
   0%{background-position:0% 50%}
   50%{background-position:100% 50%}
   100%{background-position:0% 50%}
 }
+@keyframes glassSheen{
+  0%{transform:translate3d(-120%,0,0) skewX(-16deg);opacity:0}
+  18%{opacity:.42}
+  42%{transform:translate3d(160%,0,0) skewX(-16deg);opacity:0}
+  100%{transform:translate3d(160%,0,0) skewX(-16deg);opacity:0}
+}
 
-/* Base positional stacking & clipping so drifting aurora/glass orbs stay inside curved cards */
+/* Base stacking & clipping so glass highlights stay inside curved card edges */
 #main .card:not(.thero):not(.vis):not(.hyd){
   position:relative;isolation:isolate;overflow:hidden;
 }
@@ -927,30 +929,27 @@ html[data-tbold="heavy"]{--tw:800}
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
 }
 #main .card:not(.thero):not(.vis):not(.hyd)::after{
-  content:"";position:absolute;inset:-24%;border-radius:42%;pointer-events:none;z-index:0;
-  will-change:transform;
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
 }
 
-/* Playful, tasteful gradient fills on primary buttons, active nav, and progress bars */
+/* Crisp, balanced accents on primary buttons, active nav, and progress bars */
 html:not([data-surf="matte"]) .btn:not(.g):not(:disabled){
-  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 70%,#1b1917),color-mix(in srgb,var(--a4) 76%,#1b1917));
-  color:#ffffff;border-color:rgba(255,255,255,.22);
-  box-shadow:0 6px 18px -5px color-mix(in srgb,var(--a1) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.28);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 34%,#181716),color-mix(in srgb,var(--a4) 44%,#181716));
+  color:#ffffff;border-color:rgba(255,255,255,.2);
+  box-shadow:0 6px 16px -6px rgba(18,16,14,.32),inset 0 1px 0 rgba(255,255,255,.28);
 }
 html:not([data-surf="matte"]).dk .btn:not(.g):not(:disabled){
-  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 82%,var(--pill)),color-mix(in srgb,var(--a4) 82%,var(--pill)));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 70%,#f4f2ee),color-mix(in srgb,var(--a4) 70%,#f4f2ee));
   color:#11100e;font-weight:700;
 }
 html:not([data-surf="matte"]) #nav button.on{
-  background:linear-gradient(125deg,color-mix(in srgb,var(--a1) 72%,#1b1917),color-mix(in srgb,var(--a2) 64%,#1b1917),color-mix(in srgb,var(--a4) 74%,#1b1917));
+  background:linear-gradient(125deg,color-mix(in srgb,var(--a1) 38%,#191817),color-mix(in srgb,var(--a4) 48%,#191817));
   background-size:180% 180%;
-  animation:gradShimmer 10s ease infinite;
   color:#ffffff;
-  box-shadow:0 8px 20px -6px color-mix(in srgb,var(--a1) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 8px 18px -8px rgba(18,16,14,.35),inset 0 1px 0 rgba(255,255,255,.25);
 }
 html:not([data-surf="matte"]).dk #nav button.on{
-  background:linear-gradient(125deg,color-mix(in srgb,var(--a1) 78%,var(--pill)),color-mix(in srgb,var(--a3) 72%,var(--pill)),color-mix(in srgb,var(--a4) 78%,var(--pill)));
-  background-size:180% 180%;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--a1) 72%,#f4f2ee),color-mix(in srgb,var(--a4) 72%,#f4f2ee));
   color:#121110;
 }
 html:not([data-surf="matte"]) .gb i,
@@ -959,223 +958,70 @@ html:not([data-surf="matte"]) .bar i,
 html:not([data-surf="matte"]) .mbar i,
 html:not([data-surf="matte"]) .pbar>i:first-child{
   background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a4))!important;
-  background-size:220% 100%!important;
-  animation:gradShimmer 7s ease infinite;
+  background-size:200% 100%!important;
+  animation:gradShimmer 9s ease infinite;
 }
 
-/* 1. LIQUID GLASS (default): colorful pastel-glass gradients + living drifting aurora orb + cursor specular */
+/* 1. LIQUID GLASS (refined): crystal-clear translucent frosted glass + crisp specular rims + cursor sheen */
 html[data-surf="liquid"] .card,
 html:not([data-surf]) .card{
-  backdrop-filter:blur(24px) saturate(1.7);
-  -webkit-backdrop-filter:blur(24px) saturate(1.7);
-  border:1px solid color-mix(in srgb,var(--a1) 24%,rgba(255,255,255,.68));
+  background:linear-gradient(160deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.64) 100%);
+  backdrop-filter:blur(28px) saturate(1.85);
+  -webkit-backdrop-filter:blur(28px) saturate(1.85);
+  border:1px solid rgba(255,255,255,.78);
   box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.88),
-    inset 0 -1px 0 color-mix(in srgb,var(--a4) 10%,transparent),
-    0 14px 36px -14px color-mix(in srgb,var(--a4) 16%,rgba(20,18,16,.14)),
-    0 2px 8px rgba(20,18,16,.04);
+    inset 0 1.5px 0 rgba(255,255,255,.96),
+    inset 1px 0 0 rgba(255,255,255,.58),
+    inset 0 -1px 0 rgba(255,255,255,.32),
+    0 12px 32px -14px rgba(18,22,28,.12),
+    0 2px 6px rgba(18,22,28,.04);
 }
 html[data-surf="liquid"].dk .card,
 html:not([data-surf]).dk .card{
-  border-color:color-mix(in srgb,var(--a1) 26%,rgba(255,255,255,.14));
+  background:linear-gradient(160deg,rgba(36,36,42,.62) 0%,rgba(24,24,28,.48) 60%,rgba(32,32,38,.58) 100%);
+  border:1px solid rgba(255,255,255,.15);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.18),
-    inset 0 -1px 0 rgba(0,0,0,.35),
-    0 20px 48px -16px rgba(0,0,0,.62);
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(0,0,0,.38),
+    0 18px 44px -16px rgba(0,0,0,.58);
 }
-
-/* 4-way alternating colorful gradient washes across cards so page feels lively & varied */
-html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd),
-html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd){
-  background:
-    radial-gradient(460px 280px at 0% 0%,color-mix(in srgb,var(--a1) 22%,transparent),transparent 65%),
-    radial-gradient(420px 280px at 100% 100%,color-mix(in srgb,var(--a4) 19%,transparent),transparent 65%),
-    linear-gradient(142deg,color-mix(in srgb,var(--a1) 7%,var(--card)) 0%,color-mix(in srgb,var(--a4) 6%,var(--card)) 100%);
-}
-html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+2),
-html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+2){
-  border-color:color-mix(in srgb,var(--a3) 26%,rgba(255,255,255,.68));
-  background:
-    radial-gradient(460px 280px at 100% 0%,color-mix(in srgb,var(--a3) 22%,transparent),transparent 65%),
-    radial-gradient(420px 280px at 0% 100%,color-mix(in srgb,var(--a2) 18%,transparent),transparent 65%),
-    linear-gradient(142deg,color-mix(in srgb,var(--a3) 7%,var(--card)) 0%,color-mix(in srgb,var(--a2) 6%,var(--card)) 100%);
-}
-html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+3),
-html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+3){
-  border-color:color-mix(in srgb,var(--a2) 26%,rgba(255,255,255,.68));
-  background:
-    radial-gradient(460px 280px at 6% 96%,color-mix(in srgb,var(--a2) 21%,transparent),transparent 65%),
-    radial-gradient(420px 280px at 96% 4%,color-mix(in srgb,var(--a4) 20%,transparent),transparent 65%),
-    linear-gradient(142deg,color-mix(in srgb,var(--a2) 7%,var(--card)) 0%,color-mix(in srgb,var(--a4) 6%,var(--card)) 100%);
-}
-html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+4),
-html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(4n+4){
-  border-color:color-mix(in srgb,var(--a4) 26%,rgba(255,255,255,.68));
-  background:
-    radial-gradient(460px 280px at 96% 96%,color-mix(in srgb,var(--a1) 20%,transparent),transparent 65%),
-    radial-gradient(420px 280px at 4% 4%,color-mix(in srgb,var(--a3) 21%,transparent),transparent 65%),
-    linear-gradient(142deg,color-mix(in srgb,var(--a3) 7%,var(--card)) 0%,color-mix(in srgb,var(--a1) 6%,var(--card)) 100%);
-}
-html[data-surf="liquid"].dk #main .card:not(.thero):not(.vis):not(.hyd),
-html:not([data-surf]).dk #main .card:not(.thero):not(.vis):not(.hyd){
-  background:
-    radial-gradient(460px 280px at 4% 0%,color-mix(in srgb,var(--a1) 26%,transparent),transparent 66%),
-    radial-gradient(420px 280px at 96% 100%,color-mix(in srgb,var(--a4) 24%,transparent),transparent 66%),
-    linear-gradient(148deg,color-mix(in srgb,var(--a1) 8%,var(--sf,#1d1c1a)),color-mix(in srgb,var(--a4) 7%,var(--sf,#1d1c1a)));
-}
-
-/* Living drifting liquid-aurora layer inside every card */
 html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd)::after,
 html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd)::after{
-  background:
-    radial-gradient(52% 48% at 24% 26%,color-mix(in srgb,var(--a1) 22%,transparent),transparent 70%),
-    radial-gradient(50% 46% at 78% 72%,color-mix(in srgb,var(--a4) 20%,transparent),transparent 70%),
-    radial-gradient(44% 42% at 64% 22%,color-mix(in srgb,var(--a3) 16%,transparent),transparent 72%);
-  animation:blkDriftA 16s ease-in-out infinite alternate;
+  inset:-10%;width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);
+  animation:glassSheen 14s ease-in-out infinite;
 }
-html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(2n)::after,
-html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(2n)::after{
-  background:
-    radial-gradient(52% 48% at 76% 24%,color-mix(in srgb,var(--a3) 22%,transparent),transparent 70%),
-    radial-gradient(50% 46% at 22% 76%,color-mix(in srgb,var(--a2) 20%,transparent),transparent 70%),
-    radial-gradient(44% 42% at 38% 28%,color-mix(in srgb,var(--a4) 16%,transparent),transparent 72%);
-  animation:blkDriftB 18s ease-in-out infinite alternate;
-  animation-delay:-5s;
+html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(3n+2)::after,
+html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(3n+2)::after{animation-delay:-5s}
+html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(3n)::after,
+html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):nth-of-type(3n)::after{animation-delay:-9.5s}
+html[data-surf="liquid"].dk #main .card:not(.thero):not(.vis):not(.hyd)::after,
+html:not([data-surf]).dk #main .card:not(.thero):not(.vis):not(.hyd)::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
 }
 @media(hover:hover){
   html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):hover,
   html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):hover{
-    transform:translateY(-2px);
+    transform:translateY(-1.5px);
     box-shadow:
-      inset 0 1.5px 0 rgba(255,255,255,.92),
-      0 20px 44px -14px color-mix(in srgb,var(--a1) 24%,rgba(20,18,16,.16));
+      inset 0 1.5px 0 rgba(255,255,255,1),
+      inset 1px 0 0 rgba(255,255,255,.72),
+      0 18px 40px -14px rgba(18,22,28,.16);
   }
   html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd)::before,
   html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd)::before{
-    opacity:0;transition:opacity .32s ease;
-    background:radial-gradient(340px circle at var(--mx) var(--my),rgba(255,255,255,.42),color-mix(in srgb,var(--a1) 12%,transparent) 35%,transparent 65%);
+    opacity:0;transition:opacity .28s ease;
+    background:radial-gradient(300px circle at var(--mx) var(--my),rgba(255,255,255,.46),transparent 62%);
   }
   html[data-surf="liquid"].dk #main .card:not(.thero):not(.vis):not(.hyd)::before,
   html:not([data-surf]).dk #main .card:not(.thero):not(.vis):not(.hyd)::before{
-    background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in srgb,var(--a1) 18%,rgba(255,255,255,.08)),transparent 65%);
+    background:radial-gradient(300px circle at var(--mx) var(--my),rgba(255,255,255,.11),transparent 62%);
   }
   html[data-surf="liquid"] #main .card:not(.thero):not(.vis):not(.hyd):hover::before,
   html:not([data-surf]) #main .card:not(.thero):not(.vis):not(.hyd):hover::before{opacity:1}
 }
 
-/* Inner Sub-blocks (Rows, Goal Cards, Gym Sessions, Stat Tiles) with colorful gradient tints */
-html:not([data-surf="matte"]) .row,
-html:not([data-surf="matte"]) .bd-it{
-  background:linear-gradient(125deg,color-mix(in srgb,var(--a1) 5%,var(--card)),color-mix(in srgb,var(--a4) 5%,var(--in)));
-  border-color:color-mix(in srgb,var(--a4) 14%,var(--ln));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
-  transition:transform .16s var(--ease),border-color .18s,background .2s;
-}
-html:not([data-surf="matte"]) .row:hover{
-  border-color:color-mix(in srgb,var(--a1) 34%,var(--ln));
-}
-html:not([data-surf="matte"]).dk .row,
-html:not([data-surf="matte"]).dk .bd-it{
-  background:linear-gradient(125deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-}
-html:not([data-surf="matte"]) .gp,
-html:not([data-surf="matte"]) .gs,
-html:not([data-surf="matte"]) .g-prev{
-  background:
-    radial-gradient(360px 160px at 0% 0%,color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 22%,transparent),transparent 72%),
-    radial-gradient(300px 140px at 100% 100%,color-mix(in srgb,var(--a4) 12%,transparent),transparent 70%),
-    linear-gradient(148deg,color-mix(in srgb,var(--card) 82%,transparent),color-mix(in srgb,var(--in) 78%,transparent));
-  border-color:color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 24%,var(--ln));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 20px -12px color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 28%,rgba(20,18,16,.16));
-}
-html:not([data-surf="matte"]).dk .gp,
-html:not([data-surf="matte"]).dk .gs,
-html:not([data-surf="matte"]).dk .g-prev{
-  background:
-    radial-gradient(360px 160px at 0% 0%,color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 24%,transparent),transparent 72%),
-    rgba(255,255,255,.04);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
-}
-
-/* Color-coded gradient stat tiles */
-html:not([data-surf="matte"]) .vstats>div,
-html:not([data-surf="matte"]) .stats>div{
-  background:linear-gradient(155deg,color-mix(in srgb,var(--a1) 14%,var(--card)),color-mix(in srgb,var(--a4) 8%,var(--card)));
-  border:1px solid color-mix(in srgb,var(--a1) 24%,var(--ln));
-  box-shadow:inset 0 2.5px 0 color-mix(in srgb,var(--a1) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
-}
-html:not([data-surf="matte"]) .vstats>div:nth-child(4n+2),
-html:not([data-surf="matte"]) .stats>div:nth-child(4n+2){
-  background:linear-gradient(155deg,color-mix(in srgb,var(--a3) 14%,var(--card)),color-mix(in srgb,var(--a4) 8%,var(--card)));
-  border-color:color-mix(in srgb,var(--a3) 24%,var(--ln));
-  box-shadow:inset 0 2.5px 0 color-mix(in srgb,var(--a3) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
-}
-html:not([data-surf="matte"]) .vstats>div:nth-child(4n+3),
-html:not([data-surf="matte"]) .stats>div:nth-child(4n+3){
-  background:linear-gradient(155deg,color-mix(in srgb,var(--a2) 14%,var(--card)),color-mix(in srgb,var(--a1) 8%,var(--card)));
-  border-color:color-mix(in srgb,var(--a2) 24%,var(--ln));
-  box-shadow:inset 0 2.5px 0 color-mix(in srgb,var(--a2) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
-}
-html:not([data-surf="matte"]) .vstats>div:nth-child(4n+4),
-html:not([data-surf="matte"]) .stats>div:nth-child(4n+4){
-  background:linear-gradient(155deg,color-mix(in srgb,var(--a4) 14%,var(--card)),color-mix(in srgb,var(--a3) 8%,var(--card)));
-  border-color:color-mix(in srgb,var(--a4) 24%,var(--ln));
-  box-shadow:inset 0 2.5px 0 color-mix(in srgb,var(--a4) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
-}
-html:not([data-surf="matte"]).dk .vstats>div,
-html:not([data-surf="matte"]).dk .stats>div{
-  background:linear-gradient(155deg,color-mix(in srgb,var(--a1) 18%,rgba(255,255,255,.04)),rgba(255,255,255,.03));
-  box-shadow:inset 0 2.5px 0 color-mix(in srgb,var(--a1) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
-}
-
-/* 2. AURORA SILK: richer multi-color chromatic washes & flowing iridescent top ribbon */
-html[data-surf="aurora"] .card{
-  backdrop-filter:blur(22px) saturate(1.6);
-  -webkit-backdrop-filter:blur(22px) saturate(1.6);
-  border:1px solid color-mix(in srgb,var(--a1) 30%,var(--ln));
-}
-html[data-surf="aurora"] #main .card:not(.thero):not(.vis):not(.hyd){
-  background:
-    radial-gradient(520px 280px at 0% 0%,color-mix(in srgb,var(--a1) 24%,transparent),transparent 65%),
-    radial-gradient(480px 280px at 100% 0%,color-mix(in srgb,var(--a3) 20%,transparent),transparent 65%),
-    radial-gradient(460px 280px at 50% 100%,color-mix(in srgb,var(--a4) 22%,transparent),transparent 68%),
-    var(--glass);
-}
-html[data-surf="aurora"] #main .card:not(.thero):not(.vis):not(.hyd)::after{
-  inset:0;height:3px;bottom:auto;border-radius:0;
-  background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));
-  background-size:240% 100%;
-  animation:gradShimmer 6s linear infinite;
-}
-
-/* 3. CRYSTAL PRISM: sharp architectural light-beam facets with living shimmer */
-html[data-surf="prism"] .card{
-  backdrop-filter:blur(28px) saturate(1.45);
-  -webkit-backdrop-filter:blur(28px) saturate(1.45);
-  border:1px solid color-mix(in srgb,var(--a4) 22%,rgba(255,255,255,.78));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 16px 36px -14px rgba(15,20,30,.14);
-}
-html[data-surf="prism"].dk .card{
-  border-color:rgba(255,255,255,.2);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 20px 44px -16px rgba(0,0,0,.62);
-}
-html[data-surf="prism"] #main .card:not(.thero):not(.vis):not(.hyd){
-  background:
-    linear-gradient(122deg,rgba(255,255,255,.58) 0%,color-mix(in srgb,var(--a1) 14%,transparent) 24%,transparent 24.4%,transparent 64%,color-mix(in srgb,var(--a4) 18%,transparent) 64.4%,transparent 90%),
-    var(--glass);
-}
-html[data-surf="prism"].dk #main .card:not(.thero):not(.vis):not(.hyd){
-  background:
-    linear-gradient(122deg,rgba(255,255,255,.11) 0%,color-mix(in srgb,var(--a1) 14%,transparent) 24%,transparent 24.4%,transparent 64%,color-mix(in srgb,var(--a4) 20%,transparent) 64.4%,transparent 90%),
-    var(--glass);
-}
-html[data-surf="prism"] #main .card:not(.thero):not(.vis):not(.hyd)::after{
-  background:linear-gradient(122deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 66%);
-  animation:blkDriftA 14s ease-in-out infinite alternate;
-}
-
-/* 4. SOFT MATTE: calm solid paper finish */
+/* 2. SOFT MATTE: calm solid paper finish (clean & crisp) */
 html[data-surf="matte"] .card{
   background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;
   border:1px solid var(--ln);box-shadow:var(--sh);
@@ -1184,14 +1030,258 @@ html[data-surf="matte"].dk .card{background:var(--sf,#1d1c1a);box-shadow:none}
 html[data-surf="matte"] #main .card::before,
 html[data-surf="matte"] #main .card::after{display:none}
 
+/* 3. FROST MIST (new): airy, bright milk-glass with soft neutral border */
+html[data-surf="frost"] .card{
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(18px) saturate(1.22);
+  -webkit-backdrop-filter:blur(18px) saturate(1.22);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 8px 24px -12px rgba(20,24,32,.08);
+}
+html[data-surf="frost"].dk .card{
+  background:rgba(30,31,34,.76);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px -14px rgba(0,0,0,.48);
+}
+html[data-surf="frost"] #main .card::after,
+html[data-surf="frost"] #main .card::before{display:none}
+
+/* 4. AURORA EDGE (refined): clean crisp card + animated iridescent top hairline + whisper corner glow */
+html[data-surf="aurora"] .card{
+  background:
+    radial-gradient(280px 140px at 0% 0%,color-mix(in srgb,var(--a1) 7%,transparent),transparent 72%),
+    radial-gradient(260px 140px at 100% 0%,color-mix(in srgb,var(--a4) 7%,transparent),transparent 72%),
+    rgba(255,255,255,.86);
+  backdrop-filter:blur(20px) saturate(1.35);
+  -webkit-backdrop-filter:blur(20px) saturate(1.35);
+  border:1px solid color-mix(in srgb,var(--ink) 9%,rgba(255,255,255,.8));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 10px 28px -14px rgba(18,22,28,.1);
+}
+html[data-surf="aurora"].dk .card{
+  background:
+    radial-gradient(280px 140px at 0% 0%,color-mix(in srgb,var(--a1) 12%,transparent),transparent 72%),
+    radial-gradient(260px 140px at 100% 0%,color-mix(in srgb,var(--a4) 12%,transparent),transparent 72%),
+    rgba(26,26,30,.84);
+  border-color:rgba(255,255,255,.12);
+}
+html[data-surf="aurora"] #main .card:not(.thero):not(.vis):not(.hyd)::after{
+  inset:0;height:2.5px;bottom:auto;border-radius:0;
+  background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));
+  background-size:240% 100%;
+  animation:gradShimmer 7s linear infinite;
+}
+
+/* 5. CRYSTAL PRISM (refined): ultra-clean architectural glass + delicate diagonal refraction facet */
+html[data-surf="prism"] .card{
+  background:
+    linear-gradient(124deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.42) 32%,transparent 32.4%,transparent 68%,rgba(255,255,255,.46) 68.4%,rgba(255,255,255,.72) 100%),
+    rgba(255,255,255,.56);
+  backdrop-filter:blur(26px) saturate(1.3);
+  -webkit-backdrop-filter:blur(26px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.48),0 14px 34px -14px rgba(15,20,30,.12);
+}
+html[data-surf="prism"].dk .card{
+  background:
+    linear-gradient(124deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.02) 32%,transparent 32.4%,transparent 68%,rgba(255,255,255,.04) 68.4%,rgba(255,255,255,.08) 100%),
+    rgba(24,25,29,.68);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -16px rgba(0,0,0,.58);
+}
+html[data-surf="prism"] #main .card:not(.thero):not(.vis):not(.hyd)::after{
+  inset:-15%;width:50%;
+  background:linear-gradient(124deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);
+  animation:blkDriftA 18s ease-in-out infinite alternate;
+}
+
+/* 6. WARM LINEN (new): tactile editorial stationery with subtle dot-grid texture */
+html[data-surf="linen"] .card{
+  background:
+    radial-gradient(circle,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) 0 0/14px 14px,
+    linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,#fffaf2),color-mix(in srgb,var(--card) 88%,#ece3d3));
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border:1px solid color-mix(in srgb,var(--ink) 12%,var(--ln));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 rgba(20,16,12,.04),0 10px 22px -14px rgba(24,18,12,.14);
+}
+html[data-surf="linen"].dk .card{
+  background:
+    radial-gradient(circle,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/14px 14px,
+    linear-gradient(180deg,#23201c,#1a1815);
+  border-color:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+html[data-surf="linen"] #main .card::before,
+html[data-surf="linen"] #main .card::after{display:none}
+
+/* Clean inner sub-blocks (rows, goal cards, gym sessions, stat tiles) */
+html:not([data-surf="matte"]) .row,
+html:not([data-surf="matte"]) .bd-it{
+  background:color-mix(in srgb,var(--card) 68%,rgba(255,255,255,.35));
+  border-color:color-mix(in srgb,var(--ink) 9%,var(--ln));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .16s var(--ease),border-color .18s,background .2s;
+}
+html:not([data-surf="matte"]) .row:hover{border-color:color-mix(in srgb,var(--ink) 18%,var(--ln))}
+html:not([data-surf="matte"]).dk .row,
+html:not([data-surf="matte"]).dk .bd-it{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+html:not([data-surf="matte"]) .gp,
+html:not([data-surf="matte"]) .gs,
+html:not([data-surf="matte"]) .g-prev{
+  background:
+    radial-gradient(280px 120px at 0% 0%,color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 8%,transparent),transparent 72%),
+    color-mix(in srgb,var(--card) 82%,rgba(255,255,255,.4));
+  border-color:color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 18%,var(--ln));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 6px 16px -12px rgba(18,22,28,.12);
+}
+html:not([data-surf="matte"]).dk .gp,
+html:not([data-surf="matte"]).dk .gs,
+html:not([data-surf="matte"]).dk .g-prev{
+  background:
+    radial-gradient(280px 120px at 0% 0%,color-mix(in srgb,var(--gc,var(--tc,var(--a1))) 14%,transparent),transparent 72%),
+    rgba(255,255,255,.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Crisp stat tiles with tasteful colored top hairlines */
+html:not([data-surf="matte"]) .vstats>div,
+html:not([data-surf="matte"]) .stats>div{
+  background:color-mix(in srgb,var(--card) 78%,rgba(255,255,255,.45));
+  border:1px solid color-mix(in srgb,var(--ink) 8%,var(--ln));
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--a1) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html:not([data-surf="matte"]) .vstats>div:nth-child(4n+2),
+html:not([data-surf="matte"]) .stats>div:nth-child(4n+2){
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--a3) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html:not([data-surf="matte"]) .vstats>div:nth-child(4n+3),
+html:not([data-surf="matte"]) .stats>div:nth-child(4n+3){
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--a2) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html:not([data-surf="matte"]) .vstats>div:nth-child(4n+4),
+html:not([data-surf="matte"]) .stats>div:nth-child(4n+4){
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--a4) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html:not([data-surf="matte"]).dk .vstats>div,
+html:not([data-surf="matte"]).dk .stats>div{
+  background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--a1) 52%,transparent);
+}
+
+/* Motionsites.AI Effects: Specular Sweep Shine, Animated Conic Ring, Tactile Press & Film-Grain */
+@property --ms-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes msSpin{to{--ms-angle:360deg}}
+.btn:not(.g):not(:disabled),#nav button.on{position:relative;isolation:isolate;overflow:hidden}
+.btn:not(.g):not(:disabled)::after,#nav button.on::after{
+  content:"";position:absolute;inset:-20% -30%;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 26%,rgba(255,255,255,.32) 50%,transparent 74%);
+  transform:translateX(-130%);transition:transform .62s cubic-bezier(.16,1,.3,1);
+}
+.btn:not(.g):not(:disabled):hover::after,.btn:not(.g):not(:disabled):focus-visible::after,
+#nav button.on:hover::after{transform:translateX(130%)}
+.btn:not(:disabled){transition:transform .24s cubic-bezier(.16,1,.3,1),box-shadow .24s cubic-bezier(.16,1,.3,1),background .2s,border-color .2s,color .2s}
+.btn:not(:disabled):hover{transform:translateY(-1.5px)}
+.btn:not(:disabled):active{transform:scale(.97)!important}
+.btn svg,.bd-chip svg{transition:transform .24s cubic-bezier(.16,1,.3,1)}
+.btn:hover svg,.bd-chip:hover svg{transform:translate(1.5px,-1px)}
+.bd-card .btn:not(.g):not(:disabled)::before,
+.g-prev .btn:not(.g):not(:disabled)::before{
+  content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from var(--ms-angle),var(--a1),rgba(255,255,255,.7),var(--a4),rgba(255,255,255,.35),var(--a1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:msSpin 3.8s linear infinite;opacity:.85;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-surf="matte"] body::after,html[data-surf="linen"] body::after{display:none}
+
+/* Taste-Skill & Frontend-Design: readable measure, crisp keyboard focus & quiet discipline */
+#main .card>.mu,#main .card .bd-msg,#main .card .bd-err{max-width:72ch}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{
+  outline:2px solid color-mix(in srgb,var(--a1) 72%,var(--ink));outline-offset:2px;
+}
+
+/* Mengto optimize-web-animations: pause offscreen card animations & pseudo-elements */
+#main .card.is-offscreen,
+#main .card.is-offscreen::before,
+#main .card.is-offscreen::after,
+#main .card.is-offscreen .gb i,
+#main .card.is-offscreen .mpb i,
+#main .card.is-offscreen .bar i,
+#main .card.is-offscreen .mbar i,
+#main .card.is-offscreen .pbar>i:first-child,
+#main .card.is-offscreen .btn::before{animation-play-state:paused!important}
+
+/* ============================================================================
+   EVERYWHERE 3D: Brand Mark, Nav Icons, Glossy SVGs, Tiles, Week & Cards
+   ============================================================================ */
+#main{perspective:1400px}
+@keyframes brand3d{
+  0%,100%{transform:perspective(420px) rotateY(-8deg) rotateX(4deg) translateZ(0)}
+  50%{transform:perspective(420px) rotateY(8deg) rotateX(-4deg) translateZ(4px)}
+}
+@keyframes iconFloat3d{
+  0%,100%{transform:perspective(360px) rotateY(0deg) translateY(0)}
+  50%{transform:perspective(360px) rotateY(14deg) translateY(-1.5px)}
+}
+.brand-mark{
+  transform-style:preserve-3d;
+  animation:brand3d 6.5s ease-in-out infinite;
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease;
+}
+.brand-mark:hover{animation-play-state:paused;transform:perspective(420px) rotateY(18deg) rotateX(-10deg) scale(1.08)}
+#nav button{perspective:500px;transform-style:preserve-3d}
+#nav button .ni{
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .38s cubic-bezier(.16,1,.3,1);
+  transform-origin:center;
+}
+#nav button:hover .ni{transform:perspective(320px) rotateY(-20deg) rotateX(8deg) translateZ(6px) scale(1.12)}
+#nav button.on .ni{animation:iconFloat3d 5s ease-in-out infinite}
+svg.ico,.wc-chip{
+  transition:transform .42s cubic-bezier(.16,1,.3,1),filter .3s ease;
+  transform-origin:center;
+}
+.strip:hover svg.ico,.card:hover svg.ico,.wcard:hover .wc-chip{
+  transform:perspective(460px) rotateY(-18deg) rotateX(10deg) translateZ(8px) scale(1.06);
+  filter:drop-shadow(0 8px 10px rgba(18,22,28,.16));
+}
+.vstats>div,.stats>div,.week button,.sub button,.gp,.gs,.g-prev,.btn.rnd{
+  transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s;
+  transform-style:preserve-3d;
+}
+@media(hover:hover){
+  .vstats>div:hover,.stats>div:hover{transform:perspective(620px) translateY(-3px) rotateX(5deg) scale(1.02)}
+  .week button:hover{transform:perspective(500px) translateY(-3px) rotateX(8deg) rotateY(-4deg) scale(1.05)}
+  .sub button:hover{transform:perspective(500px) translateY(-1.5px) rotateX(7deg)}
+  .gp:hover,.gs:hover,.g-prev:hover{transform:perspective(820px) translateY(-2px) rotateX(2.2deg)}
+  .btn.rnd:hover{transform:perspective(400px) rotateY(16deg) scale(1.1)}
+}
+#main .card.is-offscreen .brand-mark,#main .card.is-offscreen svg.ico{animation-play-state:paused!important}
+
 /* Respect reduced motion & Block animations Off */
 @media(prefers-reduced-motion:reduce){
-  #main .card::after,#nav button.on,.gb i,.mpb i,.bar i,.mbar i,.pbar>i:first-child{animation:none!important}
+  #main .card::after,#nav button.on,.gb i,.mpb i,.bar i,.mbar i,.pbar>i:first-child,
+  .bd-card .btn:not(.g):not(:disabled)::before,.g-prev .btn:not(.g):not(:disabled)::before,
+  .brand-mark,#nav button.on .ni{animation:none!important}
+  .btn:not(.g):not(:disabled)::after,#nav button.on::after,
+  #nav button .ni,svg.ico,.wc-chip,.vstats>div,.stats>div,.week button,.sub button,.gp,.gs,.g-prev{transition:none!important;transform:none!important}
 }
 html:not(.bk1):not(.bk2) #main .card::after,
 html:not(.bk1):not(.bk2) #nav button.on,
 html:not(.bk1):not(.bk2) .gb i,
-html:not(.bk1):not(.bk2) .mpb i{animation:none!important}
+html:not(.bk1):not(.bk2) .mpb i,
+html:not(.bk1):not(.bk2) .bd-card .btn:not(.g):not(:disabled)::before,
+html:not(.bk1):not(.bk2) .g-prev .btn:not(.g):not(:disabled)::before,
+html:not(.bk1):not(.bk2) .brand-mark,
+html:not(.bk1):not(.bk2) #nav button.on .ni{animation:none!important}
 </style>
 </head>
 <body>
@@ -1424,13 +1514,16 @@ U.bderr='';U.bdmsg='';U.bdrec=1;U.bdint='';rec.start();render()}catch(err){U.bdr
 const dayLabel=d=>{const x=dd0(d);if(x.label)return x.label;const m=S.fuel&&S.fuel.dt&&S.fuel.dt[d];return m?((FM.find(f=>f[0]==m)||[0,m])[1])+' day':''};
 const filtSeg=()=>`<span class="sgc" role="group" aria-label="Show">${['all','Work','Personal'].map(x=>`<button class="${S.filter==x?'on':''}" aria-pressed="${S.filter==x}" onclick="setF('${x}')">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</span>`;
 function wkStrip2(){return`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=add(mon(U.sel),i),f=d>td(),p=f?0:prog(d).p;return`<button class="wk-cap${d==U.sel?' on':''}" onclick="U.sel='${d}';U.pv='';U.open=0;render()" aria-label="${ld(d)}${f?'':', '+p+'% done'}"><small><span class="w3">${D[i]}</span><span class="w1">${D[i][0]}</span>&nbsp;${+d.slice(8)}</small><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--ln)" stroke-width="3"/><circle cx="17" cy="17" r="13" fill="none" stroke="var(--pill)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(81.7*p/100).toFixed(1)} 82" transform="rotate(-90 17 17)"/><text x="17" y="21" text-anchor="middle" font-size="${f?14:11}" font-weight="600" fill="currentColor">${f?'·':p}</text></svg></button>`}).join('')}</div>`}
-function cHero(d){const P=prog(d),SC=pal().st,E=[[22,26,13],[48,36,15],[76,46,17],[104,56,19]],ST=E.map((e,i)=>`<ellipse cx="60" cy="${e[0]}" rx="${e[1]}" ry="${e[2]}" fill="${SC[i]}"/>`).join(''),lab=dayLabel(d),rd=readiness();
+function cHero(d){const P=prog(d),SC=pal().st,E=[[24,25,13],[49,35,15],[76,45,17],[103,55,19]],
+SG=E.map((e,i)=>`<radialGradient id="sg3d_${i}" cx="50%" cy="50%" r="65%" fx="34%" fy="26%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/><stop offset="28%" stop-color="${SC[i]}" stop-opacity="1"/><stop offset="76%" stop-color="${SC[i]}" stop-opacity="1"/><stop offset="100%" stop-color="#181412" stop-opacity=".55"/></radialGradient>`).join(''),
+SH=E.map((e,i)=>`<ellipse cx="62" cy="${e[0]+e[2]*.72}" rx="${(e[1]*.86).toFixed(1)}" ry="${(e[2]*.34).toFixed(1)}" fill="rgba(18,14,12,${i===3?.22:.16})"/>`).join(''),
+ST=E.map((e,i)=>`<g class="st3d st3d-${i}"><ellipse cx="60" cy="${e[0]}" rx="${e[1]}" ry="${e[2]}" fill="url(#sg3d_${i})"/><ellipse cx="${(60-e[1]*.24).toFixed(1)}" cy="${(e[0]-e[2]*.36).toFixed(1)}" rx="${(e[1]*.42).toFixed(1)}" ry="${(e[2]*.24).toFixed(1)}" fill="#fff" opacity=".46"/></g>`).join(''),lab=dayLabel(d),rd=readiness();
 const stat=c=>`${c[0]} ${c[2]?`<b>${c[1]}</b>/${c[2]}`:'<b>—</b>'}`;
 const segs=P.c.map((c,i)=>`<span title="${h(c[0])}: ${c[1]}/${c[2]}"><i style="width:${c[2]?Math.round(c[1]/c[2]*100):0}%;background:${SC[i]}"></i></span>`).join('');
 const now=new Date(),hr=now.getHours()+now.getMinutes()/60,isDay=hr>=6&&hr<19,ph=hr<5?'Late night':hr<9?'Dawn':hr<12?'Morning':hr<16?'Afternoon':hr<19?'Golden hour':'Evening',arcF=Math.max(0,Math.min(1,isDay?(hr-6)/13:(hr>=19?(hr-19)/11:(hr+5)/11))),sx=(10+arcF*44).toFixed(1),sy=(22-Math.sin(arcF*Math.PI)*14).toFixed(1);
 const sky=`<span class="sky-badge" title="${ph} · Celestial horizon"><svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><path d="M8 21 Q32 2 56 21" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="2.5 3"/><line x1="4" y1="21" x2="60" y2="21" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/><circle cx="${sx}" cy="${sy}" r="6.5" fill="${isDay?SC[0]:SC[3]}" opacity=".22"/><circle cx="${sx}" cy="${sy}" r="3.6" fill="${isDay?SC[0]:SC[3]}"/></svg><span>${ph}</span></span>`;
-const rings=[58,50,42,34].map((r,i)=>{const c=P.c[i]||[0,0,0],f=c[2]?Math.min(1,c[1]/c[2]):0,C=2*Math.PI*r,dl=(C*f).toFixed(2);return`<circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--ln)" stroke-opacity=".42" stroke-width="3.2"/>${f>0?`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${SC[i%SC.length]}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${dl} ${C.toFixed(2)}" transform="rotate(-90 66 66)"/>`:''}`}).join('');
-const stone=`<svg class="hero-stone" width="76" height="82" viewBox="0 0 120 130" role="img" aria-label="${P.p}% done"><defs><clipPath id="cp"><rect class="hclip" x="0" y="${(123-117*P.p/100).toFixed(1)}" width="120" height="130"/></clipPath></defs><g opacity=".2">${ST}</g><g clip-path="url(#cp)">${ST}<ellipse cx="52" cy="18" rx="14" ry="4" fill="#fff" opacity=".28"/><ellipse cx="48" cy="44" rx="18" ry="4.5" fill="#fff" opacity=".22"/><ellipse cx="44" cy="72" rx="22" ry="5" fill="#fff" opacity=".18"/><ellipse cx="40" cy="100" rx="26" ry="5.5" fill="#fff" opacity=".16"/></g></svg>`;
+const rings=[58,50,42,34].map((r,i)=>{const c=P.c[i]||[0,0,0],f=c[2]?Math.min(1,c[1]/c[2]):0,C=2*Math.PI*r,dl=(C*f).toFixed(2);return`<circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--ln)" stroke-opacity=".48" stroke-width="3.6"/>${f>0?`<circle cx="66" cy="66" r="${r}" fill="none" stroke="${SC[i%SC.length]}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${dl} ${C.toFixed(2)}" transform="rotate(-90 66 66)"/>`:''}`}).join('');
+const stone=`<svg class="hero-stone" width="78" height="84" viewBox="0 0 120 130" role="img" aria-label="${P.p}% done"><defs>${SG}<clipPath id="cp"><rect class="hclip" x="0" y="${(123-117*P.p/100).toFixed(1)}" width="120" height="130"/></clipPath></defs><ellipse cx="62" cy="122" rx="46" ry="7" fill="rgba(18,14,12,.14)"/>${SH}<g opacity=".62">${ST}</g><g clip-path="url(#cp)">${ST}</g></svg>`;
 const art=`<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 220" fill="none"><path d="M90 -10C150 60 220 15 310 75C370 115 390 60 440 90" stroke="${SC[0]}" stroke-width="1.2" opacity=".35"/><path d="M120 -20C175 72 245 28 335 92C385 128 402 82 440 114" stroke="${SC[2]}" stroke-width="1.1" opacity=".28"/><path d="M150 -30C205 84 268 42 355 112C398 148 415 106 440 138" stroke="${SC[3]}" stroke-width="1.1" opacity=".24"/><circle cx="352" cy="48" r="54" fill="${SC[0]}" opacity=".07"/><circle cx="395" cy="112" r="72" fill="${SC[3]}" opacity=".06"/></svg></div>`;
 return`<div class="card thero" style="margin-top:16px">${art}<div class="thr"><div><div class="cap-row"><span class="cap">${d==td()?'Today · '+d.slice(0,4):parse(d).toLocaleDateString('en',{month:'long',year:'numeric'})}</span>${sky}</div>
 ${U.el?`<input id="tl" class="lb" aria-label="Day label" placeholder="Day label, e.g. Office day" value="${h(dd0(d).label||'')}" onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape'){U.el=0;render()}" onblur="visLab(this.value)">`:`<button class="dpill" aria-label="Edit day label" onclick="U.el=1;U.elf=1;render()">${h(lab||'Add day label')} ✎</button>`}
@@ -2926,18 +3019,22 @@ const af=card.querySelectorAll('svg.achart path.afill');if(af.length)gsap.fromTo
 const hc=card.querySelector('.hclip');if(hc){const ty=+hc.getAttribute('y');if(isFinite(ty))gsap.fromTo(hc,{attr:{y:126}},{attr:{y:ty},duration:.95,delay:.14,ease:'power3.out'})}
 card.querySelectorAll('circle[stroke-dasharray]:not(.fcr)').forEach(c=>{const parts=String(c.getAttribute('stroke-dasharray')||'').trim().split(/[\s,]+/),da=parseFloat(parts[0]),tot=parseFloat(parts[1]);if(isFinite(da)&&da>0&&isFinite(tot)&&tot>0)gsap.fromTo(c,{attr:{'stroke-dasharray':'0 '+tot}},{attr:{'stroke-dasharray':da+' '+tot},duration:.85,delay:.18,ease:'power3.out'})});
 card.querySelectorAll('circle[stroke-dashoffset]:not(.fcr)').forEach(c=>{const da=parseFloat(c.getAttribute('stroke-dasharray'));if(isFinite(da)&&da>0)gsap.from(c,{attr:{'stroke-dashoffset':da},duration:.9,delay:.2,ease:'power2.out'})})}
-function bkReveal(card){if(RVD.has(card))return;RVD.add(card);card.style.opacity='';const L=bkLv();if(!L)return;try{gsap.fromTo(card,{y:L>1?16:8,opacity:0,scale:L>1?.985:1},{y:0,opacity:1,scale:1,duration:L>1?.42:.3,ease:'power3.out',clearProps:'transform,opacity',overwrite:'auto'});
-if(L>1){const kids=[...card.querySelectorAll('.row,.gp,.vstats>div,.stats>div,.gcol,.gd,.ml,.week button')].slice(0,8);if(kids.length)gsap.fromTo(kids,{y:8,opacity:0},{y:0,opacity:1,duration:.3,ease:'power2.out',stagger:{each:.028,amount:.22},delay:.07,clearProps:'transform,opacity'});bkCount(card)}bkBars(card)}catch(e){card.style.opacity='';card.style.transform=''}}
-function gsEnter(m){const L=bkLv();if(!L)return;if(RVO)RVO.disconnect();const kids=[...m.children].filter(x=>x.nodeType==1),cards=[...m.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card')),oth=kids.filter(k=>!k.classList.contains('card')&&!k.querySelector('.card'));
-try{if(oth.length)gsap.fromTo(oth,{y:8,opacity:0},{y:0,opacity:1,duration:.28,ease:'power2.out',stagger:.025,clearProps:'transform,opacity'});
+function bkReveal(card){if(RVD.has(card))return;RVD.add(card);card.style.opacity='';const L=bkLv();if(!L)return;try{gsap.fromTo(card,{y:L>1?22:10,opacity:0,scale:L>1?.975:1,rotateX:L>1?7.5:0,transformPerspective:1100,transformOrigin:'50% 100%'},{y:0,opacity:1,scale:1,rotateX:0,duration:L>1?.58:.32,ease:'expo.out',clearProps:'transform,opacity',overwrite:'auto'});
+if(L>1){const ttl=card.querySelectorAll('.thero h1,h2');if(ttl.length)gsap.fromTo(ttl,{y:10,opacity:0,filter:'blur(6px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.56,delay:.05,ease:'expo.out',clearProps:'transform,opacity,filter'});
+const kids=[...card.querySelectorAll('.row,.gp,.vstats>div,.stats>div,.gcol,.gd,.ml,.week button')].slice(0,8);if(kids.length)gsap.fromTo(kids,{y:10,opacity:0,rotateX:8,transformPerspective:700},{y:0,opacity:1,rotateX:0,duration:.4,ease:'expo.out',stagger:{each:.03,amount:.24},delay:.08,clearProps:'transform,opacity'});bkCount(card)}bkBars(card)}catch(e){card.style.opacity='';card.style.transform=''}}
+let OFF_IO=null;
+function gsEnter(m){const L=bkLv();if(OFF_IO)OFF_IO.disconnect();const allCards=[...m.querySelectorAll('.card')].filter(c=>!c.parentElement.closest('.card'));if('IntersectionObserver' in window&&allCards.length){OFF_IO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-offscreen',!e.isIntersecting)),{rootMargin:'80px 0px',threshold:0});allCards.forEach(c=>OFF_IO.observe(c))}if(!L)return;if(RVO)RVO.disconnect();const kids=[...m.children].filter(x=>x.nodeType==1),cards=allCards,oth=kids.filter(k=>!k.classList.contains('card')&&!k.querySelector('.card'));
+try{if(oth.length)gsap.fromTo(oth,{y:8,opacity:0,rotateX:6,transformPerspective:900},{y:0,opacity:1,rotateX:0,duration:.34,ease:'expo.out',stagger:.025,clearProps:'transform,opacity'});
 const io='IntersectionObserver' in window,vh=innerHeight||800;if(io&&!RVO)RVO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){RVO.unobserve(e.target);bkReveal(e.target)}}),{rootMargin:'0px 0px -5% 0px',threshold:.04});
 let k=0;cards.forEach(c=>{const r=c.getBoundingClientRect();c.style.opacity='0';if(!io||r.top<vh*.94){const d=Math.min(k++,6)*48;setTimeout(()=>bkReveal(c),d)}else RVO.observe(c)});
 fxPerf();
 setTimeout(()=>cards.forEach(c=>{if(c.isConnected&&c.style.opacity==='0')bkReveal(c)}),3500)}catch(e){cards.forEach(c=>{c.style.opacity=''})}}
-/* pointer sheen + subtle 3D perspective tilt on hero/visual cards */
-let TILT_C=null;
-document.addEventListener('pointermove',e=>{LB.tx=e.clientX/Math.max(1,innerWidth);LB.ty=e.clientY/Math.max(1,innerHeight);if(e.pointerType!=='mouse'||moReduce())return;const hc=e.target&&e.target.closest&&e.target.closest('#main .card,.wcard');if(hc){const hr=hc.getBoundingClientRect();hc.style.setProperty('--mx',(e.clientX-hr.left).toFixed(0)+'px');hc.style.setProperty('--my',(e.clientY-hr.top).toFixed(0)+'px')}const c=e.target&&e.target.closest&&e.target.closest('.card.thero,.card.vis,.card.hyd,.wcard');if(TILT_C&&TILT_C!==c){if(gsOK())gsap.to(TILT_C,{rotateX:0,rotateY:0,duration:.4,ease:'power2.out',clearProps:'transform'});TILT_C=null}if(!c)return;const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(gsOK()&&MO.fx!==0&&!(c.querySelector&&c.querySelector('input:focus,textarea:focus,select:focus'))){TILT_C=c;const nx=px/Math.max(1,r.width)-.5,ny=py/Math.max(1,r.height)-.5;gsap.to(c,{rotateY:nx*3.8,rotateX:-ny*3.2,transformPerspective:950,duration:.32,ease:'power2.out',overwrite:'auto'})}},{passive:true});
-document.addEventListener('pointerout',e=>{if(TILT_C&&(!e.relatedTarget||!TILT_C.contains(e.relatedTarget))){const c=TILT_C;TILT_C=null;if(window.gsap)gsap.to(c,{rotateX:0,rotateY:0,duration:.42,ease:'power2.out',clearProps:'transform'})}},{passive:true});
+/* pointer sheen + magnetic CTAs + 3D perspective tilt on ALL cards */
+let TILT_C=null,MAG_B=null;
+document.addEventListener('pointermove',e=>{LB.tx=e.clientX/Math.max(1,innerWidth);LB.ty=e.clientY/Math.max(1,innerHeight);if(e.pointerType!=='mouse'||moReduce())return;const hc=e.target&&e.target.closest&&e.target.closest('#main .card,.wcard');if(hc){const hr=hc.getBoundingClientRect();hc.style.setProperty('--mx',(e.clientX-hr.left).toFixed(0)+'px');hc.style.setProperty('--my',(e.clientY-hr.top).toFixed(0)+'px')}
+const mb=e.target&&e.target.closest&&e.target.closest('.btn:not(.g):not(:disabled),.bd-chip');if(MAG_B&&MAG_B!==mb){MAG_B.style.transition='transform .52s cubic-bezier(.16,1,.3,1)';MAG_B.style.transform='';MAG_B=null}if(mb&&MO.fx!==0){const mr=mb.getBoundingClientRect(),dx=Math.max(-5,Math.min(5,(e.clientX-(mr.left+mr.width/2))/6)),dy=Math.max(-4,Math.min(4,(e.clientY-(mr.top+mr.height/2))/6));MAG_B=mb;mb.style.transition='transform .24s ease-out';mb.style.transform=`translate3d(${dx.toFixed(1)}px,${(dy-1.5).toFixed(1)}px,0)`}
+const c=e.target&&e.target.closest&&e.target.closest('#main .card,.wcard');if(TILT_C&&TILT_C!==c){if(gsOK())gsap.to(TILT_C,{rotateX:0,rotateY:0,duration:.45,ease:'power2.out',clearProps:'transform'});TILT_C=null}if(!c)return;const isHero=c.matches('.card.thero,.card.vis,.card.hyd,.wcard'),r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(gsOK()&&MO.fx!==0&&!(c.querySelector&&c.querySelector('input:focus,textarea:focus,select:focus'))&&r.height<1400){TILT_C=c;const nx=px/Math.max(1,r.width)-.5,ny=py/Math.max(1,r.height)-.5,mx=isHero?4.2:2.4,my=isHero?3.4:1.9;gsap.to(c,{rotateY:nx*mx,rotateX:-ny*my,transformPerspective:1000,duration:.32,ease:'power2.out',overwrite:'auto'})}},{passive:true});
+document.addEventListener('pointerout',e=>{if(MAG_B&&(!e.relatedTarget||!MAG_B.contains(e.relatedTarget))){const b=MAG_B;MAG_B=null;b.style.transition='transform .52s cubic-bezier(.16,1,.3,1)';b.style.transform=''}if(TILT_C&&(!e.relatedTarget||!TILT_C.contains(e.relatedTarget))){const c=TILT_C;TILT_C=null;if(window.gsap)gsap.to(c,{rotateX:0,rotateY:0,duration:.46,ease:'power2.out',clearProps:'transform'})}},{passive:true});
 /* ===== Motion helpers: adaptive fallback, milestone celebration, hiker climb ===== */
 const fxOK=()=>bkLv()>0&&MO.fx!==0;
 let PF=0;
@@ -3034,7 +3131,7 @@ return`<div class="card" style="margin-top:16px"><h2>Style &amp; motion</h2><div
 <div class="vcat">Live background</div><div class="gl2" role="group" aria-label="Live background">${[['aurora','Aurora'],['stars','Constellations'],['waves','3D Waves'],['birds','3D Birds'],['','Off']].map(([k,l])=>`<button class="btn g${MO.bg==k?' on':''}" aria-pressed="${MO.bg==k}" onclick="moSet('bg','${k}')">${l}</button>`).join('')}</div>
 <div class="mu">Aurora and Constellations run lightly in 2D Canvas and pause automatically on background tabs. 3D Waves and Birds use WebGL.${VBM?' '+h(VBM):''}</div></div>`}
 /* colour themes + surfaces + shapes + fonts + sizes + title weights */
-const SURFS=[['liquid','Liquid Glass'],['aurora','Aurora Silk'],['prism','Crystal Prism'],['matte','Soft Matte']];
+const SURFS=[['liquid','Liquid Glass'],['matte','Soft Matte'],['frost','Frost Mist'],['aurora','Aurora Edge'],['prism','Crystal Prism'],['linen','Warm Linen']];
 const SHAPES=[['circle','Circle'],['curved','Curved'],['soft','Soft'],['crisp','Crisp']];
 const FONTS={atelier:{n:'Atelier',d:"'Fraunces',Georgia,serif"},modern:{n:'Modern',d:"'Space Grotesk',sans-serif"},classic:{n:'Classic',d:"'Playfair Display',Georgia,serif"},clean:{n:'Clean',d:"'Outfit',sans-serif"},journal:{n:'Journal',d:"'Caveat',cursive"},mono:{n:'Mono',d:"'IBM Plex Mono',monospace"}};
 const FSIZES=[['sm','Small'],['md','Default'],['lg','Large'],['xl','XL']];

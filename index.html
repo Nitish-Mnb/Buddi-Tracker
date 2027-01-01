@@ -1332,7 +1332,68 @@
 
         <div class="mt-4 flex flex-wrap items-center gap-3">
           <input id="fuelFoodSearch" type="text" placeholder="Search pesarattu, gongura, pappu, dosa, paneer, chicken, banana..." class="w-full sm:w-80 px-4 py-2 rounded-full bg-basalt border border-bone/15 text-sm text-bone placeholder:text-bone/40 focus:outline-none focus:border-vermilion" />
+          <button id="btnToggleCustomMeal" type="button" class="px-4 py-2 rounded-full bg-amber text-ink font-mono text-[10px] tracking-[0.14em] uppercase hover:opacity-90 transition-opacity">+ Log custom meal</button>
         </div>
+
+        <form id="fuelCustomMealForm" class="hidden mt-4 p-4 rounded-xl bg-basalt border border-amber/35 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-amber">CUSTOM MEAL / FOOD</span>
+            <button id="btnCloseCustomMeal" type="button" class="font-mono text-xs text-bone/50 hover:text-bone">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="customMealName" type="text" required placeholder="Meal or food name (e.g. Paneer Tikka Bowl)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-charcoal border border-bone/15 text-xs text-bone placeholder:text-bone/40 focus:outline-none focus:border-vermilion" />
+            <select id="customMealSlot" class="sm:col-span-3 px-3 py-2 rounded-xl bg-charcoal border border-bone/15 font-mono text-[11px] text-bone focus:outline-none">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Snack">Snack</option>
+              <option value="Lunch" selected>Lunch</option>
+              <option value="Dinner">Dinner</option>
+            </select>
+            <select id="customMealCat" class="sm:col-span-4 px-3 py-2 rounded-xl bg-charcoal border border-bone/15 font-mono text-[11px] text-bone focus:outline-none">
+              <option value="Custom">Category: Custom</option>
+              <option value="Breakfast & tiffins">Breakfast &amp; tiffins</option>
+              <option value="Rotis & rice">Rotis &amp; rice</option>
+              <option value="Curries & dals">Curries &amp; dals</option>
+              <option value="Dairy & eggs">Dairy &amp; eggs</option>
+              <option value="Meats & fish">Meats &amp; fish</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits & nuts">Fruits &amp; nuts</option>
+              <option value="Snacks & sweets">Snacks &amp; sweets</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div>
+              <label class="block font-mono text-[9.5px] uppercase text-bone/55 mb-1">Protein (g)</label>
+              <input id="customMealProt" type="number" min="0" step="0.1" required placeholder="0" class="w-full px-3 py-1.5 rounded-xl bg-charcoal border border-bone/15 font-mono text-xs text-bone focus:outline-none focus:border-vermilion" />
+            </div>
+            <div>
+              <label class="block font-mono text-[9.5px] uppercase text-bone/55 mb-1">Carbs (g)</label>
+              <input id="customMealCarb" type="number" min="0" step="0.1" required placeholder="0" class="w-full px-3 py-1.5 rounded-xl bg-charcoal border border-bone/15 font-mono text-xs text-bone focus:outline-none focus:border-vermilion" />
+            </div>
+            <div>
+              <label class="block font-mono text-[9.5px] uppercase text-bone/55 mb-1">Fat (g)</label>
+              <input id="customMealFat" type="number" min="0" step="0.1" required placeholder="0" class="w-full px-3 py-1.5 rounded-xl bg-charcoal border border-bone/15 font-mono text-xs text-bone focus:outline-none focus:border-vermilion" />
+            </div>
+            <div>
+              <label class="block font-mono text-[9.5px] uppercase text-bone/55 mb-1">Serving (g)</label>
+              <input id="customMealGrams" type="number" min="1" step="1" value="100" placeholder="100" class="w-full px-3 py-1.5 rounded-xl bg-charcoal border border-bone/15 font-mono text-xs text-bone focus:outline-none focus:border-vermilion" />
+            </div>
+            <div>
+              <label class="block font-mono text-[9.5px] uppercase text-bone/55 mb-1">Calories (auto)</label>
+              <input id="customMealKcal" type="number" min="0" step="1" placeholder="Auto" class="w-full px-3 py-1.5 rounded-xl bg-charcoal border border-bone/15 font-mono text-xs text-amber focus:outline-none focus:border-vermilion" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-bone/80 cursor-pointer">
+              <input id="customMealSaveCatalog" type="checkbox" checked class="accent-[#E8531E]" />
+              <span>Save this meal to food catalog</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="btnSaveCatalogOnly" type="button" class="px-3.5 py-1.5 rounded-full border border-bone/20 font-mono text-[10px] uppercase text-bone/80 hover:bg-bone/10 transition-colors">Save to catalog only</button>
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-vermilion text-white font-mono text-[10px] tracking-[0.14em] uppercase hover:opacity-90">Log meal</button>
+            </div>
+          </div>
+        </form>
 
         <div id="fuelCatPills" class="flex flex-wrap items-center gap-1.5 my-4"></div>
 
@@ -5429,15 +5490,22 @@ Beerakaya curry (ridge gourd sabzi)|Vegetables|120|katori|1.6|5.8|3.2|2.4|24|0.8
             rest:  { kcal: 1880, p: 140, c: 195, f: 58 }
           },
           meals: {},      // iso -> [{ id, slot, time, title, items: [{ name, g }], kcal, p, c, f, fib, ca, fe, k, mg, zn, vc, va, b12, fol }]
-          hydration: {}   // iso -> ml
+          hydration: {},  // iso -> ml
+          customFoods: [] // [{ n, cat, g, u, p, c, f, fib, kcal, ca, fe, k, mg, zn, vc, va, b12, fol, custom: true }]
         };
+      }
+      if (!Array.isArray(state.fuel.customFoods)) state.fuel.customFoods = [];
+
+      function getAllFuelFoods() {
+        return [...(state.fuel.customFoods || []), ...FUEL_FOODS];
       }
 
       function findFoodByName(name) {
         const low = String(name || '').toLowerCase();
-        return FUEL_FOODS.find((f) => f.n.toLowerCase() === low) ||
-          FUEL_FOODS.find((f) => f.n.toLowerCase().includes(low)) ||
-          FUEL_FOODS[0];
+        const allFoods = getAllFuelFoods();
+        return allFoods.find((f) => f.n.toLowerCase() === low) ||
+          allFoods.find((f) => f.n.toLowerCase().includes(low)) ||
+          allFoods[0];
       }
 
       function calcItemsNutrients(itemPairs) {
@@ -5801,25 +5869,33 @@ Beerakaya curry (ridge gourd sabzi)|Vegetables|120|katori|1.6|5.8|3.2|2.4|24|0.8
         `).join('');
 
         // Food Database Categories & Filtered List
-        const cats = ['All', ...Array.from(new Set(FUEL_FOODS.map((x) => x.cat)))];
-        document.getElementById('fuelDbBadge').textContent = `${FUEL_FOODS.length} Indian & Andhra foods`;
+        const allFoods = getAllFuelFoods();
+        const customCount = (state.fuel.customFoods || []).length;
+        const cats = ['All', ...Array.from(new Set(allFoods.map((x) => x.cat)))];
+        document.getElementById('fuelDbBadge').textContent = customCount
+          ? `${allFoods.length} foods (${customCount} custom)`
+          : `${allFoods.length} Indian & Andhra foods`;
         document.getElementById('fuelCatPills').innerHTML = cats.map((c) => `
           <button type="button" data-fcat="${esc(c)}" class="fuel-cat-btn px-3 py-1 rounded-full font-mono text-[10px] transition-colors ${fuelCatFilter === c ? 'bg-bone text-ink' : 'border border-bone/15 text-bone/70 hover:text-bone'}">${esc(c)}</button>
         `).join('');
 
         const q = fuelSearchQuery.trim().toLowerCase();
-        const matches = FUEL_FOODS.filter((fd) => (fuelCatFilter === 'All' || fd.cat === fuelCatFilter) && (!q || fd.n.toLowerCase().includes(q) || fd.cat.toLowerCase().includes(q)));
+        const matches = allFoods.filter((fd) => (fuelCatFilter === 'All' || fd.cat === fuelCatFilter) && (!q || fd.n.toLowerCase().includes(q) || fd.cat.toLowerCase().includes(q)));
         const shown = matches.slice(0, fuelVisibleLimit);
         document.getElementById('fuelFoodList').innerHTML = shown.map((fd) => `
           <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-basalt border border-bone/10" data-food-name="${esc(fd.n)}">
             <div class="min-w-0 flex-1">
-              <div class="text-sm text-bone">${esc(fd.n)}</div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm text-bone">${esc(fd.n)}</span>
+                ${fd.custom ? `<span class="px-2 py-0.5 rounded-full bg-amber/20 text-amber font-mono text-[9px] uppercase">Custom</span>` : ''}
+              </div>
               <div class="font-mono text-[10px] text-bone/55 mt-0.5">per 100 g: ${fd.kcal} kcal · P ${fd.p}g · C ${fd.c}g · F ${fd.f}g · Fib ${fd.fib}g · 1 ${esc(fd.u)} ≈ ${fd.g}g</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <input type="number" min="5" max="1000" value="${fd.g}" class="fuel-g-inp w-16 px-2 py-1 rounded-lg bg-charcoal border border-bone/15 font-mono text-xs text-center text-bone focus:outline-none focus:border-vermilion" />
               <span class="font-mono text-[10px] text-bone/50">g</span>
               <button type="button" class="fuel-add-btn px-3.5 py-1 rounded-full bg-bone text-ink hover:bg-amber font-mono text-[10px] uppercase">Add</button>
+              ${fd.custom ? `<button type="button" title="Remove from catalog" class="fuel-del-custom font-mono text-xs text-bone/45 hover:text-vermilion px-1">×</button>` : ''}
             </div>
           </div>
         `).join('');
@@ -6100,9 +6176,113 @@ Beerakaya curry (ridge gourd sabzi)|Vegetables|120|katori|1.6|5.8|3.2|2.4|24|0.8
       });
 
       document.getElementById('fuelFoodSearch').addEventListener('input', (e) => { fuelSearchQuery = e.target.value; fuelVisibleLimit = 12; renderFueling(); });
+      document.getElementById('btnToggleCustomMeal').addEventListener('click', () => {
+        const panel = document.getElementById('fuelCustomMealForm');
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) document.getElementById('customMealName').focus();
+      });
+      document.getElementById('btnCloseCustomMeal').addEventListener('click', () => {
+        document.getElementById('fuelCustomMealForm').classList.add('hidden');
+      });
+
+      let customKcalManual = false;
+      const customKcalInp = document.getElementById('customMealKcal');
+      customKcalInp.addEventListener('input', () => { customKcalManual = customKcalInp.value.trim() !== ''; });
+      ['customMealProt', 'customMealCarb', 'customMealFat'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (customKcalManual) return;
+          const p = Number(document.getElementById('customMealProt').value) || 0;
+          const c = Number(document.getElementById('customMealCarb').value) || 0;
+          const f = Number(document.getElementById('customMealFat').value) || 0;
+          customKcalInp.value = (p || c || f) ? Math.round(p * 4 + c * 4 + f * 9) : '';
+        });
+      });
+
+      function saveCustomFoodToCatalog(name, cat, grams, p, c, f, kcal) {
+        const scale = 100 / Math.max(1, grams);
+        const entry = {
+          n: name,
+          cat: cat || 'Custom',
+          g: grams,
+          u: 'serving',
+          p: +(p * scale).toFixed(1),
+          c: +(c * scale).toFixed(1),
+          f: +(f * scale).toFixed(1),
+          fib: 0,
+          kcal: Math.round(kcal * scale),
+          ca: 0, fe: 0, k: 0, mg: 0, zn: 0, vc: 0, va: 0, b12: 0, fol: 0,
+          custom: true
+        };
+        state.fuel.customFoods = state.fuel.customFoods || [];
+        const existingIdx = state.fuel.customFoods.findIndex((x) => x.n.toLowerCase() === name.toLowerCase());
+        if (existingIdx >= 0) state.fuel.customFoods[existingIdx] = entry;
+        else state.fuel.customFoods.unshift(entry);
+      }
+
+      function readCustomMealInputs() {
+        const name = document.getElementById('customMealName').value.trim();
+        const slot = document.getElementById('customMealSlot').value;
+        const cat = document.getElementById('customMealCat').value;
+        const grams = Math.max(1, Number(document.getElementById('customMealGrams').value) || 100);
+        const p = Math.max(0, Number(document.getElementById('customMealProt').value) || 0);
+        const c = Math.max(0, Number(document.getElementById('customMealCarb').value) || 0);
+        const f = Math.max(0, Number(document.getElementById('customMealFat').value) || 0);
+        const rawKcal = document.getElementById('customMealKcal').value.trim();
+        const kcal = rawKcal !== '' ? Math.max(0, Number(rawKcal) || 0) : Math.round(p * 4 + c * 4 + f * 9);
+        const saveCat = document.getElementById('customMealSaveCatalog').checked;
+        return { name, slot, cat, grams, p, c, f, kcal, saveCat };
+      }
+
+      function resetCustomMealInputs() {
+        document.getElementById('customMealName').value = '';
+        document.getElementById('customMealProt').value = '';
+        document.getElementById('customMealCarb').value = '';
+        document.getElementById('customMealFat').value = '';
+        document.getElementById('customMealGrams').value = '100';
+        document.getElementById('customMealKcal').value = '';
+        customKcalManual = false;
+      }
+
+      document.getElementById('btnSaveCatalogOnly').addEventListener('click', () => {
+        const { name, cat, grams, p, c, f, kcal } = readCustomMealInputs();
+        if (!name) { showToast('Enter a meal or food name first'); return; }
+        saveCustomFoodToCatalog(name, cat, grams, p, c, f, kcal);
+        resetCustomMealInputs();
+        document.getElementById('fuelCustomMealForm').classList.add('hidden');
+        saveState(); renderFueling(); showToast(`${name} saved to food catalog!`);
+      });
+
+      document.getElementById('fuelCustomMealForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { name, slot, cat, grams, p, c, f, kcal, saveCat } = readCustomMealInputs();
+        if (!name) return;
+        if (saveCat) saveCustomFoodToCatalog(name, cat, grams, p, c, f, kcal);
+        const list = state.fuel.meals[state.activeDate] || (state.fuel.meals[state.activeDate] = []);
+        list.push({
+          id: uid('m'),
+          slot,
+          time: new Date().toTimeString().slice(0, 5),
+          title: name,
+          items: [{ name, g: grams }],
+          kcal, p, c, f, fib: 0, ca: 0, fe: 0, k: 0, mg: 0, zn: 0, vc: 0, va: 0, b12: 0, fol: 0
+        });
+        resetCustomMealInputs();
+        document.getElementById('fuelCustomMealForm').classList.add('hidden');
+        saveState(); renderFueling(); renderGym();
+        showToast(saveCat ? `${name} logged & saved to catalog!` : `${name} logged!`);
+      });
+
       document.getElementById('fuelCatPills').addEventListener('click', (e) => { const b = e.target.closest('.fuel-cat-btn'); if (b) { fuelCatFilter = b.dataset.fcat; fuelVisibleLimit = 10; renderFueling(); } });
       document.getElementById('btnFuelShowMore').addEventListener('click', () => { fuelVisibleLimit += 24; renderFueling(); });
       document.getElementById('fuelFoodList').addEventListener('click', (e) => {
+        const delCustom = e.target.closest('.fuel-del-custom');
+        if (delCustom) {
+          const row = delCustom.closest('[data-food-name]');
+          const name = row.dataset.foodName;
+          state.fuel.customFoods = (state.fuel.customFoods || []).filter((x) => x.n !== name);
+          saveState(); renderFueling(); showToast(`Removed ${name} from catalog`);
+          return;
+        }
         const b = e.target.closest('.fuel-add-btn');
         if (!b) return;
         const row = b.closest('[data-food-name]');

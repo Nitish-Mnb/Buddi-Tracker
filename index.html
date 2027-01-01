@@ -1617,6 +1617,9 @@
                 <option value="Amazon Pay">Amazon Pay</option>
                 <option value="BHIM">BHIM</option>
               </select>
+              <select id="inputExpCard" class="hidden px-3 py-1.5 rounded-full hairline-all bg-bone font-mono text-[11px] focus:outline-none">
+                <option value="">Which card? (optional)</option>
+              </select>
               <select id="inputExpBank" class="px-3 py-1.5 rounded-full hairline-all bg-bone font-mono text-[11px] focus:outline-none">
                 <option value="">Link bank account (optional)</option>
               </select>
@@ -1668,6 +1671,9 @@
               </select>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <select id="inputBillCard" class="hidden flex-1 min-w-[120px] px-3 py-1.5 rounded-xl hairline-all bg-bone font-mono text-[11px] focus:outline-none">
+                <option value="">Which card? (opt)</option>
+              </select>
               <select id="inputBillBank" class="flex-1 min-w-[120px] px-3 py-1.5 rounded-xl hairline-all bg-bone font-mono text-[11px] focus:outline-none">
                 <option value="">Auto-deduct bank (opt)</option>
               </select>
@@ -1855,6 +1861,14 @@
                     <option value="Debit card">Debit card</option>
                     <option value="Credit card">Credit card</option>
                     <option value="Net banking">Net banking</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                  <select id="inputKidCard" class="hidden px-2.5 py-1.5 rounded-xl hairline-all bg-white/80 font-mono text-[11px] focus:outline-none">
+                    <option value="">Which card? (optional)</option>
+                  </select>
+                  <select id="inputKidBank" class="px-2.5 py-1.5 rounded-xl hairline-all bg-white/80 font-mono text-[11px] focus:outline-none">
+                    <option value="">Link bank account (optional)</option>
                   </select>
                 </div>
                 <div class="flex items-center gap-2">
@@ -4073,6 +4087,41 @@
         return bal;
       }
 
+      function setSelectOptionsPreservingValue(sel, html) {
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = html;
+        if (prev && Array.from(sel.options).some((opt) => opt.value === prev)) {
+          sel.value = prev;
+        } else {
+          sel.value = '';
+        }
+      }
+
+      function buildCardOptionsHtml(method, defaultLabel) {
+        const targetType = method === 'Credit card' ? 'Credit' : 'Debit';
+        const matchingCards = (state.money.cards || []).filter((c) => c.type === targetType);
+        return `<option value="">${defaultLabel}</option>` + matchingCards.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      }
+
+      function updateMethodAccountDropdowns(method, bankSelId, cardSelId, upiSelId, cardPlaceholder) {
+        const isCard = method === 'Credit card' || method === 'Debit card';
+        if (upiSelId) {
+          const upiSel = document.getElementById(upiSelId);
+          if (upiSel) upiSel.classList.toggle('hidden', method !== 'UPI');
+        }
+        const bankSel = document.getElementById(bankSelId);
+        if (bankSel) bankSel.classList.toggle('hidden', isCard);
+        const cardSel = document.getElementById(cardSelId);
+        if (cardSel) {
+          cardSel.classList.toggle('hidden', !isCard);
+          if (isCard) {
+            const label = cardPlaceholder || (method === 'Credit card' ? 'Which credit card? (optional)' : 'Which debit card? (optional)');
+            setSelectOptionsPreservingValue(cardSel, buildCardOptionsHtml(method, label));
+          }
+        }
+      }
+
       function renderMoneyPills() {
         const catWrap = document.getElementById('expCatPills');
         if (catWrap) {
@@ -4086,8 +4135,7 @@
             <button type="button" data-emeth="${esc(m)}" class="exp-meth-pill px-3 py-1 rounded-full font-mono text-[10px] transition-colors ${activeExpMethod === m ? 'bg-ink text-bone' : 'hairline-all text-ink/80 hover:bg-sand'}">${esc(m)}</button>
           `).join('');
         }
-        const upiSel = document.getElementById('inputExpUpiApp');
-        if (upiSel) upiSel.classList.toggle('hidden', activeExpMethod !== 'UPI');
+        updateMethodAccountDropdowns(activeExpMethod, 'inputExpBank', 'inputExpCard', 'inputExpUpiApp');
         const kidBtn = document.getElementById('btnExpForKidToggle');
         if (kidBtn) {
           kidBtn.className = expForKidFlag
@@ -4103,12 +4151,20 @@
         const mTitle = document.getElementById('moneyMonthTitle');
         if (mTitle) mTitle.textContent = formatYMTitle(ym);
 
-        // Populate bank dropdowns
+        // Populate bank & card dropdowns across all expense forms
         const bankOpts = `<option value="">Link bank account (optional)</option>` + (state.money.banks || []).map((b) => `<option value="${esc(b.id)}">${esc(b.name)}${b.nickname ? ' · ' + esc(b.nickname) : ''}</option>`).join('');
-        const expBankSel = document.getElementById('inputExpBank');
-        const billBankSel = document.getElementById('inputBillBank');
-        if (expBankSel) { const prev = expBankSel.value; expBankSel.innerHTML = bankOpts; expBankSel.value = prev; }
-        if (billBankSel) { const prev = billBankSel.value; billBankSel.innerHTML = bankOpts.replace('Link bank account (optional)', 'Auto-deduct bank (opt)'); billBankSel.value = prev; }
+        setSelectOptionsPreservingValue(document.getElementById('inputExpBank'), bankOpts);
+        setSelectOptionsPreservingValue(document.getElementById('inputBillBank'), bankOpts.replace('Link bank account (optional)', 'Auto-deduct bank (opt)'));
+        setSelectOptionsPreservingValue(document.getElementById('inputKidBank'), bankOpts);
+
+        const billMethodSel = document.getElementById('inputBillMethod');
+        if (billMethodSel) {
+          updateMethodAccountDropdowns(billMethodSel.value, 'inputBillBank', 'inputBillCard', null, billMethodSel.value === 'Credit card' ? 'Which credit card? (opt)' : 'Which debit card? (opt)');
+        }
+        const kidMethodSel = document.getElementById('inputKidMethod');
+        if (kidMethodSel) {
+          updateMethodAccountDropdowns(kidMethodSel.value, 'inputKidBank', 'inputKidCard', null);
+        }
 
         renderMoneyPills();
 
@@ -4174,12 +4230,14 @@
           if (!monthExp.length) {
             expListEl.innerHTML = `<div class="py-5 text-xs text-slatewarm">No expenses this month yet.</div>`;
           } else {
-            expListEl.innerHTML = monthExp.map((x) => `
+            expListEl.innerHTML = monthExp.map((x) => {
+              const card = x.cardId ? (state.money.cards || []).find((c) => c.id === x.cardId) : null;
+              return `
               <div class="py-3 flex items-center justify-between gap-2 group" data-lid="${esc(x.id)}">
                 <div class="min-w-0">
                   <div class="text-sm font-medium truncate">${esc(x.desc || x.category)}</div>
                   <div class="font-mono text-[10px] text-slatewarm mt-0.5">
-                    ${esc(x.date)} · ${esc(x.category)} · ${esc(x.method || 'UPI')}${x.app ? ' (' + esc(x.app) + ')' : ''}${x.forKid ? ' · <span class="text-vermilion">For Kid</span>' : ''}
+                    ${esc(x.date)} · ${esc(x.category)} · ${esc(x.method || 'UPI')}${x.app ? ' (' + esc(x.app) + ')' : ''}${card ? ' (' + esc(card.name) + ')' : ''}${x.forKid ? ' · <span class="text-vermilion">For Kid</span>' : ''}
                   </div>
                 </div>
                 <div class="flex items-center gap-2.5 shrink-0">
@@ -4187,7 +4245,8 @@
                   <button type="button" class="ledger-del-btn opacity-50 group-hover:opacity-100 text-xs text-slatewarm hover:text-vermilion">✕</button>
                 </div>
               </div>
-            `).join('');
+            `;
+            }).join('');
           }
         }
 
@@ -4202,13 +4261,14 @@
             billsListEl.innerHTML = bills.map((b) => {
               const paid = Boolean(b.paidMonths && b.paidMonths[ym]);
               const bank = (state.money.banks || []).find((bk) => bk.id === b.bankId);
+              const card = b.cardId ? (state.money.cards || []).find((c) => c.id === b.cardId) : null;
               return `
                 <div class="py-2.5 flex items-center justify-between gap-2 group" data-bid="${esc(b.id)}">
                   <button type="button" class="bill-toggle-btn flex items-center gap-2.5 text-left flex-1 min-w-0">
                     <span class="w-4 h-4 rounded border flex items-center justify-center text-[10px] shrink-0 ${paid ? 'bg-ink border-ink text-bone' : 'border-ink/35'}">${paid ? '✓' : ''}</span>
                     <div class="min-w-0">
                       <div class="text-xs font-medium truncate ${paid ? 'line-through text-slatewarm' : ''}">${esc(b.name)}</div>
-                      <div class="font-mono text-[9px] text-slatewarm">Due ${b.dueDay || '—'} · ${esc(b.method || 'UPI')}${bank ? ' · ' + esc(bank.name) : ''}${b.forKid ? ' · Kid' : ''}</div>
+                      <div class="font-mono text-[9px] text-slatewarm">Due ${b.dueDay || '—'} · ${esc(b.method || 'UPI')}${card ? ' · ' + esc(card.name) : (bank ? ' · ' + esc(bank.name) : '')}${b.forKid ? ' · Kid' : ''}</div>
                     </div>
                   </button>
                   <div class="flex items-center gap-2 shrink-0">
@@ -4501,8 +4561,10 @@
         if (!amount) return;
         const desc = document.getElementById('inputExpDesc').value.trim() || activeExpCat;
         const date = document.getElementById('inputExpDate').value || state.activeDate;
+        const isCard = activeExpMethod === 'Credit card' || activeExpMethod === 'Debit card';
         const app = activeExpMethod === 'UPI' ? document.getElementById('inputExpUpiApp').value : '';
-        const bankId = document.getElementById('inputExpBank').value || '';
+        const bankId = isCard ? '' : (document.getElementById('inputExpBank').value || '');
+        const cardId = isCard ? (document.getElementById('inputExpCard').value || '') : '';
         state.ledger.unshift({
           id: uid('l'),
           date,
@@ -4512,6 +4574,7 @@
           method: activeExpMethod,
           app,
           bankId,
+          cardId,
           forKid: expForKidFlag || activeExpCat === 'Kid',
           kidCategory: (expForKidFlag || activeExpCat === 'Kid') ? 'Other' : '',
           amount
@@ -4537,19 +4600,27 @@
         renderOverviewPulse();
       });
 
+      document.getElementById('inputBillMethod').addEventListener('change', (e) => {
+        const meth = e.target.value;
+        updateMethodAccountDropdowns(meth, 'inputBillBank', 'inputBillCard', null, meth === 'Credit card' ? 'Which credit card? (opt)' : 'Which debit card? (opt)');
+      });
+
       document.getElementById('moneyBillForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('inputBillName').value.trim();
         const amount = Number(document.getElementById('inputBillAmount').value);
         if (!name || !amount) return;
+        const billMethod = document.getElementById('inputBillMethod').value;
+        const isCard = billMethod === 'Credit card' || billMethod === 'Debit card';
         state.money.bills.push({
           id: uid('b'),
           name,
           amount,
           dueDay: Number(document.getElementById('inputBillDue').value) || 1,
           category: document.getElementById('inputBillCat').value,
-          method: document.getElementById('inputBillMethod').value,
-          bankId: document.getElementById('inputBillBank').value || '',
+          method: billMethod,
+          bankId: isCard ? '' : (document.getElementById('inputBillBank').value || ''),
+          cardId: isCard ? (document.getElementById('inputBillCard').value || '') : '',
           scope: document.getElementById('inputBillScope').value,
           forKid: document.getElementById('inputBillForKid').checked,
           paidMonths: {}
@@ -4674,12 +4745,20 @@
         renderLedger();
       });
 
+      document.getElementById('inputKidMethod').addEventListener('change', (e) => {
+        updateMethodAccountDropdowns(e.target.value, 'inputKidBank', 'inputKidCard', null);
+      });
+
       document.getElementById('moneyKidQuickForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const amount = Number(document.getElementById('inputKidAmt').value);
         const desc = document.getElementById('inputKidDesc').value.trim();
         if (!amount || !desc) return;
         const date = document.getElementById('inputKidDate').value || state.activeDate;
+        const kidMethod = document.getElementById('inputKidMethod').value;
+        const isCard = kidMethod === 'Credit card' || kidMethod === 'Debit card';
+        const bankId = isCard ? '' : (document.getElementById('inputKidBank').value || '');
+        const cardId = isCard ? (document.getElementById('inputKidCard').value || '') : '';
         state.ledger.unshift({
           id: uid('l'),
           date,
@@ -4687,7 +4766,9 @@
           type: 'expense',
           category: 'Kid',
           kidCategory: document.getElementById('inputKidCat').value,
-          method: document.getElementById('inputKidMethod').value,
+          method: kidMethod,
+          bankId,
+          cardId,
           forKid: true,
           amount
         });
